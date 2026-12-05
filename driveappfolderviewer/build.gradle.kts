@@ -2,9 +2,9 @@ import com.vanniktech.maven.publish.AndroidSingleVariantLibrary
 import com.vanniktech.maven.publish.SonatypeHost
 
 plugins {
-    id("com.android.library")
-    id("org.jetbrains.kotlin.plugin.compose")
-    id("com.vanniktech.maven.publish")
+    alias(libs.plugins.android.library)
+    alias(libs.plugins.kotlin.compose)
+    alias(libs.plugins.vanniktech.maven.publish)
 }
 
 group = findProperty("GROUP") as String
@@ -50,22 +50,22 @@ android {
 }
 
 dependencies {
-    implementation("androidx.compose.material:material:1.6.8")
-    implementation("androidx.appcompat:appcompat:1.7.1")
-    implementation("androidx.recyclerview:recyclerview:1.4.0")
-    implementation("androidx.swiperefreshlayout:swiperefreshlayout:1.1.0")
-    implementation("androidx.lifecycle:lifecycle-runtime-ktx:2.9.1")
-    implementation("androidx.lifecycle:lifecycle-viewmodel-ktx:2.9.1")
-    implementation("org.jetbrains.kotlinx:kotlinx-coroutines-android:1.10.2")
+    implementation(libs.compose.material)
+    implementation(libs.appcompat)
+    implementation(libs.recyclerview)
+    implementation(libs.swiperefreshlayout)
+    implementation(libs.lifecycle.runtime.ktx)
+    implementation(libs.lifecycle.viewmodel.ktx)
+    implementation(libs.kotlinx.coroutines.android)
 
-    api("com.google.android.material:material:1.13.0")
-    api("com.google.android.gms:play-services-auth:21.4.0")
-    api("com.google.http-client:google-http-client-android:1.47.0")
-    api("com.google.http-client:google-http-client-gson:1.47.0")
-    api("com.google.api-client:google-api-client-android:2.8.0") {
+    api(libs.android.material)
+    api(libs.play.services.auth)
+    api(libs.google.http.client.android)
+    api(libs.google.http.client.gson)
+    api(libs.google.api.client.android) {
         exclude(group = "org.apache.httpcomponents")
     }
-    api("com.google.apis:google-api-services-drive:v3-rev20250511-2.0.0") {
+    api(libs.google.api.services.drive) {
         exclude(group = "org.apache.httpcomponents")
     }
 }
