@@ -4,6 +4,9 @@ on:
   push:
   pull_request:
 
+permissions:
+  contents: read
+
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -11,6 +14,8 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+        with:
+          persist-credentials: false
 
       - name: Configure JDK
         uses: actions/setup-java@v4
@@ -23,4 +28,6 @@ jobs:
         uses: gradle/actions/wrapper-validation@v4
 
       - name: Build
-        run: ./gradlew build
+        run: >-
+          ./gradlew clean build :app:bundleRelease :app:lintRelease :driveappfolderviewer:lintRelease
+          --warning-mode all
