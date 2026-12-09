@@ -12,7 +12,7 @@ version = findProperty("VERSION_NAME") as String
 
 android {
     namespace = "com.commit451.driveappfolderviewer"
-    compileSdk = 35
+    compileSdk = 37
 
     defaultConfig {
         minSdk = 21
